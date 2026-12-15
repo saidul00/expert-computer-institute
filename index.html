@@ -186,6 +186,11 @@
                   </div>
                 </div>
               </div>
+
+              <div class="showcase-footer">
+                <img src="logo.jpg" alt="" class="showcase-footer__crest" width="24" height="24" aria-hidden="true">
+                <span>Smartboard + 1:1 PC Lab &bull; Est. 2003</span>
+              </div>
             </div>
           </div>
         </div>
@@ -267,10 +272,13 @@
 
         <div class="courses-grid" id="coursesGrid">
           <!-- Course 1 -->
-          <article class="course-card" data-category="accounting">
+          <article class="course-card reveal" data-category="accounting">
             <div class="course-card__accent course-card__accent--blue"></div>
             <div class="course-card__top">
-              <span class="course-card__tag">Accounting &amp; Tax</span>
+              <div class="course-card__tags">
+                <span class="course-card__tag">Accounting &amp; Tax</span>
+                <span class="popular-badge">Popular</span>
+              </div>
               <span class="course-card__icon" aria-hidden="true">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <rect x="4" y="2" width="16" height="20" rx="2"/>
@@ -298,10 +306,13 @@
           </article>
 
           <!-- Course 2 -->
-          <article class="course-card" data-category="diploma">
+          <article class="course-card reveal" data-category="diploma">
             <div class="course-card__accent course-card__accent--indigo"></div>
             <div class="course-card__top">
-              <span class="course-card__tag">6 Mo / 1 Yr Diploma</span>
+              <div class="course-card__tags">
+                <span class="course-card__tag">6 Mo / 1 Yr Diploma</span>
+                <span class="popular-badge">Job Track</span>
+              </div>
               <span class="course-card__icon" aria-hidden="true">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
@@ -327,7 +338,7 @@
           </article>
 
           <!-- Course 3 -->
-          <article class="course-card" data-category="creative">
+          <article class="course-card reveal" data-category="creative">
             <div class="course-card__accent course-card__accent--teal"></div>
             <div class="course-card__top">
               <span class="course-card__tag">Design &amp; Print</span>
@@ -358,7 +369,7 @@
           </article>
 
           <!-- Course 4 -->
-          <article class="course-card" data-category="hardware">
+          <article class="course-card reveal" data-category="hardware">
             <div class="course-card__accent course-card__accent--slate"></div>
             <div class="course-card__top">
               <span class="course-card__tag">IT Technician</span>
@@ -388,7 +399,7 @@
           </article>
 
           <!-- Course 5 -->
-          <article class="course-card" data-category="diploma">
+          <article class="course-card reveal" data-category="diploma">
             <div class="course-card__accent course-card__accent--sky"></div>
             <div class="course-card__top">
               <span class="course-card__tag">Foundation</span>
@@ -419,7 +430,7 @@
           </article>
 
           <!-- Course 6 -->
-          <article class="course-card" data-category="creative">
+          <article class="course-card reveal" data-category="creative">
             <div class="course-card__accent course-card__accent--cyan"></div>
             <div class="course-card__top">
               <span class="course-card__tag">Creative Media</span>
@@ -517,18 +528,29 @@
             </div>
 
             <div class="info-blocks">
-              <div class="info-box">
-                <div class="info-box__icon" aria-hidden="true">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="12" cy="12" r="10"/>
-                    <polyline points="12 6 12 12 16 14"/>
-                  </svg>
+              <div class="info-box info-box--stacked">
+                <div class="info-box__row">
+                  <div class="info-box__icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="12" r="10"/>
+                      <polyline points="12 6 12 12 16 14"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <h3 class="info-box__title">Institute Hours</h3>
+                    <p class="info-box__text">
+                      <strong>Mon – Sat:</strong> 9:00 AM – 7:00 PM &bull; <span class="text-muted">Sunday Closed</span>
+                    </p>
+                  </div>
                 </div>
-                <div>
-                  <h3 class="info-box__title">Institute Hours</h3>
-                  <p class="info-box__text">
-                    <strong>Mon – Sat:</strong> 9:00 AM – 7:00 PM &bull; <span class="text-muted">Sunday Closed</span>
-                  </p>
+                <div class="week-strip" aria-label="Weekly schedule: Monday through Saturday open, Sunday closed">
+                  <span class="day-pill is-open">Mon</span>
+                  <span class="day-pill is-open">Tue</span>
+                  <span class="day-pill is-open">Wed</span>
+                  <span class="day-pill is-open">Thu</span>
+                  <span class="day-pill is-open">Fri</span>
+                  <span class="day-pill is-open">Sat</span>
+                  <span class="day-pill is-closed">Sun</span>
                 </div>
               </div>
 
@@ -545,11 +567,26 @@
                   </div>
                 </div>
                 <div class="payment-chips">
-                  <span class="pay-chip">Cash</span>
-                  <span class="pay-chip">UPI</span>
-                  <span class="pay-chip">PhonePe</span>
-                  <span class="pay-chip">Net Banking</span>
-                  <span class="pay-chip pay-chip--highlight">Easy EMI</span>
+                  <span class="pay-chip">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/></svg>
+                    Cash
+                  </span>
+                  <span class="pay-chip">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                    UPI
+                  </span>
+                  <span class="pay-chip">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+                    PhonePe
+                  </span>
+                  <span class="pay-chip">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 21h18M3 10h18M5 6l7-3 7 3M4 10v11M20 10v11M8 14v3M12 14v3M16 14v3"/></svg>
+                    Net Banking
+                  </span>
+                  <span class="pay-chip pay-chip--highlight">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                    Easy EMI
+                  </span>
                 </div>
               </div>
             </div>
@@ -612,6 +649,13 @@
           <!-- Left Side: Direct Website Inquiry Form -->
           <div class="contact-form-card">
             <h3 class="contact-form-card__title">Reserve a Counseling Slot</h3>
+            <div class="step-strip" aria-hidden="true">
+              <span class="step-pill is-done">1. Course</span>
+              <span class="step-line"></span>
+              <span class="step-pill">2. Batch</span>
+              <span class="step-line"></span>
+              <span class="step-pill">3. Confirm</span>
+            </div>
             <p class="contact-form-card__sub">Pick your course &amp; preferred batch timing — instant demo preview.</p>
 
             <form id="inquiryForm" class="inquiry-form" novalidate>
@@ -735,19 +779,25 @@
 
             <div class="location-card">
               <div class="location-map" aria-hidden="true">
-                <svg viewBox="0 0 320 115" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <rect width="320" height="115" rx="10" fill="#F1F5F9"/>
-                  <path d="M0 62H320" stroke="#CBD5E1" stroke-width="14"/>
-                  <path d="M0 62H320" stroke="#FFFFFF" stroke-width="1.5" stroke-dasharray="6 6"/>
-                  <rect x="26" y="76" width="96" height="26" rx="5" fill="#E2E8F0"/>
-                  <text x="74" y="93" fill="#475569" font-size="9" font-weight="600" text-anchor="middle" font-family="Inter, sans-serif">Honda Bike</text>
-                  <rect x="196" y="76" width="102" height="26" rx="5" fill="#E2E8F0"/>
-                  <text x="247" y="93" fill="#475569" font-size="9" font-weight="600" text-anchor="middle" font-family="Inter, sans-serif">Sharma Hardware</text>
-                  <rect x="108" y="10" width="104" height="28" rx="6" fill="#0F172A"/>
-                  <text x="160" y="27" fill="#FFFFFF" font-size="9.5" font-weight="700" text-anchor="middle" font-family="Inter, sans-serif">Expert Computer</text>
-                  <circle cx="160" cy="46" r="6" fill="#0284C7"/>
-                  <circle cx="160" cy="46" r="10" stroke="#0284C7" stroke-opacity="0.35" stroke-width="3"/>
-                  <text x="58" y="65" fill="#475569" font-size="8.5" font-weight="700" font-family="Inter, sans-serif">SHILLONG ROAD</text>
+                <svg viewBox="0 0 340 132" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect width="340" height="132" rx="12" fill="#EFF6FF"/>
+                  <path d="M0 32H340M0 105H340M70 0V132M270 0V132" stroke="#DBEAFE" stroke-width="1"/>
+                  <circle cx="34" cy="24" r="9" fill="#DCFCE7"/>
+                  <circle cx="308" cy="28" r="11" fill="#DCFCE7"/>
+                  <circle cx="304" cy="112" r="8" fill="#DCFCE7"/>
+                  <path d="M0 70H340" stroke="#94A3B8" stroke-width="18"/>
+                  <path d="M0 70H340" stroke="#CBD5E1" stroke-width="14"/>
+                  <path d="M0 70H340" stroke="#FFFFFF" stroke-width="1.5" stroke-dasharray="7 6"/>
+                  <rect x="28" y="88" width="102" height="28" rx="6" fill="#FFFFFF" stroke="#CBD5E1"/>
+                  <text x="79" y="106" fill="#334155" font-size="9.5" font-weight="700" text-anchor="middle" font-family="Inter, sans-serif">Honda Bike</text>
+                  <rect x="206" y="88" width="108" height="28" rx="6" fill="#FFFFFF" stroke="#CBD5E1"/>
+                  <text x="260" y="106" fill="#334155" font-size="9.5" font-weight="700" text-anchor="middle" font-family="Inter, sans-serif">Sharma Hardware</text>
+                  <rect x="108" y="10" width="124" height="30" rx="8" fill="#0F172A"/>
+                  <text x="170" y="29" fill="#FFFFFF" font-size="10" font-weight="700" text-anchor="middle" font-family="Inter, sans-serif">Expert Computer</text>
+                  <circle cx="170" cy="52" r="12" fill="#0284C7" fill-opacity="0.2"/>
+                  <circle cx="170" cy="52" r="6.5" fill="#0284C7" stroke="#FFFFFF" stroke-width="2"/>
+                  <rect x="12" y="62" width="84" height="16" rx="4" fill="#0F172A" fill-opacity="0.75"/>
+                  <text x="54" y="73" fill="#F8FAFC" font-size="8" font-weight="700" text-anchor="middle" font-family="Inter, sans-serif">SHILLONG ROAD</text>
                 </svg>
               </div>
               <div class="location-card__body">

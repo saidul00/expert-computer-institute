@@ -619,4 +619,29 @@
   if (currentYearEl) {
     currentYearEl.textContent = String(new Date().getFullYear());
   }
+
+  /* --------------------------------------------------------------------------
+     Scroll Reveal Animation (CSP-safe class toggle)
+     -------------------------------------------------------------------------- */
+  const revealCards = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window && revealCards.length > 0) {
+    const observer = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+    revealCards.forEach(function (card) {
+      observer.observe(card);
+    });
+  } else {
+    revealCards.forEach(function (card) {
+      card.classList.add('is-visible');
+    });
+  }
 })();
