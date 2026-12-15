@@ -574,7 +574,7 @@
       appendSummaryRow('Message', messageVal || 'No additional message');
 
       const waText = [
-        'Hello Abdul Bashar, I would like to inquire about admission at Expert Computer Institute, Lanka.',
+        'Hello! I came across your website and would like to know more about the courses offered at Expert Computer Institute, Lanka.',
         'Name: ' + nameVal,
         'Phone: ' + phoneVal,
         'Course: ' + courseVal,
