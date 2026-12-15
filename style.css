@@ -179,7 +179,7 @@ section[id],
   width: 42px;
   height: 42px;
   border-radius: 50%;
-  object-fit: cover;
+  object-fit: contain;
   border: 1.5px solid var(--border);
   background-color: #FFFFFF;
   box-shadow: var(--shadow-xs);
@@ -1732,7 +1732,7 @@ section[id],
   width: 38px;
   height: 38px;
   border-radius: 50%;
-  object-fit: cover;
+  object-fit: contain;
   border: 2px solid rgba(255, 255, 255, 0.25);
   background-color: #FFFFFF;
 }
