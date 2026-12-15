@@ -201,6 +201,7 @@
 
   let selectedBatch = '';
   let activeModalCourseSelect = '';
+  let lastModalTrigger = null;
 
   /* --------------------------------------------------------------------------
      Mobile Navigation Drawer
@@ -243,7 +244,7 @@
     showcaseMetric.textContent = data.metric;
     showcaseDesc.textContent = data.desc;
     showcaseLabPct.textContent = data.pct + '%';
-    showcaseLabBar.style.width = data.pct + '%';
+    showcaseLabBar.setAttribute('data-pct', String(data.pct));
   }
 
   renderTrack('accounting');
@@ -325,17 +326,18 @@
   /* --------------------------------------------------------------------------
      Syllabus Preview Modal
      -------------------------------------------------------------------------- */
-  function openSyllabusModal(courseId) {
+  function openSyllabusModal(courseId, triggerEl) {
     const data = SYLLABUS_DATA[courseId];
     if (!data || !syllabusModal) return;
 
+    lastModalTrigger = triggerEl || document.activeElement;
     activeModalCourseSelect = data.selectValue;
     modalTag.textContent = data.tag;
     modalTitle.textContent = data.title;
     modalDesc.textContent = data.desc;
     modalLab.textContent = data.lab;
 
-    modalTopics.innerHTML = '';
+    modalTopics.replaceChildren();
     data.topics.forEach(function (topic) {
       const li = document.createElement('li');
       li.textContent = topic;
@@ -343,37 +345,43 @@
     });
 
     syllabusModal.hidden = false;
-    document.body.style.overflow = 'hidden';
+    document.body.classList.add('modal-open');
     if (closeModalBtn) closeModalBtn.focus();
   }
 
-  function closeSyllabusModal() {
+  function closeSyllabusModal(restoreFocus) {
     if (!syllabusModal) return;
     syllabusModal.hidden = true;
-    document.body.style.overflow = '';
+    document.body.classList.remove('modal-open');
+    if (restoreFocus && lastModalTrigger && typeof lastModalTrigger.focus === 'function') {
+      lastModalTrigger.focus();
+    }
+    lastModalTrigger = null;
   }
 
   syllabusButtons.forEach(function (btn) {
     btn.addEventListener('click', function () {
-      openSyllabusModal(btn.getAttribute('data-course-id'));
+      openSyllabusModal(btn.getAttribute('data-course-id'), btn);
     });
   });
 
   if (closeModalBtn) {
-    closeModalBtn.addEventListener('click', closeSyllabusModal);
+    closeModalBtn.addEventListener('click', function () {
+      closeSyllabusModal(true);
+    });
   }
 
   if (syllabusModal) {
     syllabusModal.addEventListener('click', function (event) {
       if (event.target === syllabusModal) {
-        closeSyllabusModal();
+        closeSyllabusModal(true);
       }
     });
   }
 
   if (modalInquireBtn) {
     modalInquireBtn.addEventListener('click', function () {
-      closeSyllabusModal();
+      closeSyllabusModal(false);
       selectCourseAndScroll(activeModalCourseSelect);
     });
   }
@@ -381,7 +389,7 @@
   document.addEventListener('keydown', function (event) {
     if (event.key === 'Escape') {
       if (syllabusModal && !syllabusModal.hidden) {
-        closeSyllabusModal();
+        closeSyllabusModal(true);
       }
       if (menuToggle && menuToggle.getAttribute('aria-expanded') === 'true') {
         setMenuOpen(false);
@@ -519,8 +527,8 @@
       isValid = false;
     }
 
-    if (phoneDigits.length < 10 || phoneDigits.length > 13) {
-      studentPhoneError.textContent = 'Please enter a valid 10-digit phone or WhatsApp number.';
+    if (!/^(?:91|0)?[6-9]\d{9}$/.test(phoneDigits)) {
+      studentPhoneError.textContent = 'Please enter a valid 10-digit Indian mobile number.';
       isValid = false;
     }
 
@@ -564,7 +572,7 @@
       const courseVal = courseSelect.value;
       const messageVal = studentMessageInput.value.trim();
 
-      summaryList.innerHTML = '';
+      summaryList.replaceChildren();
       appendSummaryRow('Student Name', nameVal);
       appendSummaryRow('Phone / WhatsApp', phoneVal);
       appendSummaryRow('Course', courseVal);
